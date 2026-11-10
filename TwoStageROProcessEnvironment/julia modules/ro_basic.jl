@@ -173,6 +173,11 @@ function ro_vessel_simple(;state_vars::Dict, operational_vars::Dict, parameter_s
     K       = 16.0
     k_fp    = k_fp_setpoint * 1e9*24*60*60
     A       = A_setpoint / 3600 / 1e3 / 1e5
+    # Temperature correction factor for water permeability.
+    # NOTE: a_T is positive here, whereas Jeong et al. (2021, Desalination 518, 115289; Table 3)
+    # use a_T = -4140 with v_w = A * TCF_A * (Δp - Δπ). With the positive sign, this TCF_A is the
+    # reciprocal of theirs, so the flux below DIVIDES by TCF_A (permeability increases with T).
+    # The reference temperature is 293.15 K (20 °C); A is calibrated under this convention.
     a_T     = 4140
     TCF_A   = exp(a_T*(1/(T_feed0 + 273.15) - 1/293.15))
     μ       = 2.414e-5 * 10^(247.8 / (T_feed0 + 273.15 - 140))  # 1e-3 scale
